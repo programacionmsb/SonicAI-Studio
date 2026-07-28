@@ -1,0 +1,25 @@
+{
+  "app": {
+    "name": "SonicAI Studio",
+    "version": "1.0.0",
+    "language": "es"
+  },
+  "ui": {
+    "theme": "dark"
+  },
+  "backend": {
+    "host": "127.0.0.1",
+    "port": 8000
+  },
+  "processing": {
+    "use_gpu": true,
+    "demucs_model": "htdemucs",
+    "max_file_size_mb": 500,
+    "temp_cleanup_hours": 24
+  },
+  "output": {
+    "directory": "outputs",
+    "default_format": "wav",
+    "default_quality": "320"
+  }
+}

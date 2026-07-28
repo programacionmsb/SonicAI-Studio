@@ -1,0 +1,42 @@
+# SonicAI Studio - Python Dependencies
+# Install with: pip install -r requirements.txt
+
+# Web Framework
+fastapi==0.115.0
+uvicorn[standard]==0.30.6
+python-multipart==0.0.9
+websockets==13.0
+
+# Database
+sqlalchemy==2.0.35
+aiosqlite==0.20.0
+
+# Audio Processing
+librosa==0.10.2
+soundfile==0.12.1
+numpy==1.26.4
+scipy==1.14.1
+
+# AI Models (install separately if needed)
+# demucs==4.0.1          # pip install demucs
+# basic-pitch==0.4.0     # pip install basic-pitch
+# crepe==0.0.16          # pip install crepe
+# essentia==2.1b6.dev609 # pip install essentia (Linux/Mac only - Windows: essentia-tensorflow)
+
+# FFmpeg Python wrapper
+ffmpeg-python==0.2.0
+
+# Audio pitch shift / time stretch
+# pyrubberband no soporta Python 3.12 (usa imp eliminado). El codigo usa librosa como fallback.
+# pip install pyrubberband  <- instalar manualmente si tienes Python 3.10/3.11
+
+# Utilities
+pydantic==2.9.2
+pydantic-settings==2.5.2
+python-dotenv==1.0.1
+loguru==0.7.2
+aiofiles==24.1.0
+mutagen==1.47.0
+
+# CORS
+starlette==0.38.4
