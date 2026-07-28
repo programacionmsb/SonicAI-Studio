@@ -31,6 +31,9 @@ tools/
 .env.local
 .env.production
 
+# Config local de Claude Code
+.claude/settings.local.json
+
 # OS
 .DS_Store
 Thumbs.db
