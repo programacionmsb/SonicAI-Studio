@@ -8,6 +8,7 @@ from pathlib import Path
 from typing import Optional
 
 from backend.config.settings import settings
+from backend.utils.ffmpeg_utils import require_ffmpeg_exe
 
 
 @dataclass
@@ -135,9 +136,10 @@ class ExportService:
         elif fmt == "mp3":
             tmp_path = export_dir / f"{job_id}_tmp.wav"
             out_path = export_dir / f"{job_id}.mp3"
+            ffmpeg_exe = require_ffmpeg_exe()
             sf.write(str(tmp_path), mixed, sample_rate, subtype="PCM_16")
             result = subprocess.run(
-                ["ffmpeg", "-y", "-i", str(tmp_path), "-b:a", f"{bitrate}k", str(out_path)],
+                [ffmpeg_exe, "-y", "-i", str(tmp_path), "-b:a", f"{bitrate}k", str(out_path)],
                 capture_output=True,
                 text=True,
             )

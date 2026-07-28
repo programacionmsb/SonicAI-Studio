@@ -4,10 +4,13 @@ Ejecutar una vez antes de usar la app sin internet.
 """
 import os
 import sys
-import shutil
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+
+from backend.utils.ffmpeg_utils import ensure_ffmpeg_in_path  # noqa: E402
+
 HUB_CACHE = ROOT / "ai_models" / "hub"
 HUB_CACHE.mkdir(parents=True, exist_ok=True)
 os.environ["HUGGINGFACE_HUB_CACHE"] = str(HUB_CACHE)
@@ -25,21 +28,6 @@ UVR_MODELS = [
 ]
 
 
-def _ensure_ffmpeg():
-    try:
-        import imageio_ffmpeg
-        tools_bin = ROOT / "tools" / "bin"
-        tools_bin.mkdir(parents=True, exist_ok=True)
-        ffmpeg_dest = tools_bin / "ffmpeg.exe"
-        if not ffmpeg_dest.exists():
-            shutil.copy2(imageio_ffmpeg.get_ffmpeg_exe(), ffmpeg_dest)
-        tools_bin_str = str(tools_bin)
-        if tools_bin_str not in os.environ.get("PATH", ""):
-            os.environ["PATH"] = tools_bin_str + os.pathsep + os.environ.get("PATH", "")
-    except ImportError:
-        pass
-
-
 def download_demucs(model_name: str, desc: str):
     print(f"\n[Demucs] {model_name} — {desc}")
     print("  Descargando...", end=" ", flush=True)
@@ -55,7 +43,7 @@ def download_uvr(model_name: str, desc: str):
     print(f"\n[UVR] {model_name} — {desc}")
     print("  Descargando...", end=" ", flush=True)
     try:
-        _ensure_ffmpeg()
+        ensure_ffmpeg_in_path()
         from audio_separator.separator import Separator
         uvr_dir = ROOT / "ai_models" / "audio_separator"
         uvr_dir.mkdir(parents=True, exist_ok=True)

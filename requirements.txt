@@ -23,8 +23,13 @@ scipy==1.14.1
 # crepe==0.0.16          # pip install crepe
 # essentia==2.1b6.dev609 # pip install essentia (Linux/Mac only - Windows: essentia-tensorflow)
 
-# FFmpeg Python wrapper
+# FFmpeg
+# ffmpeg-python: wrapper de la API.
+# imageio-ffmpeg: aporta el binario, que se copia a tools/bin en tiempo de
+#   ejecución (ver backend/utils/ffmpeg_utils.py). Necesario para exportar
+#   en MP3 y para audio-separator, salvo que FFmpeg ya esté en el PATH.
 ffmpeg-python==0.2.0
+imageio-ffmpeg==0.6.0
 
 # Audio pitch shift / time stretch
 # pyrubberband no soporta Python 3.12 (usa imp eliminado). El codigo usa librosa como fallback.

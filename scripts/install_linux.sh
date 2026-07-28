@@ -24,9 +24,10 @@ if ! command -v node &>/dev/null; then
 fi
 echo "[OK] Node.js: $(node --version)"
 
-# Verificar FFmpeg
+# Verificar FFmpeg (opcional: si no está en el PATH, se obtiene vía imageio-ffmpeg)
 if ! command -v ffmpeg &>/dev/null; then
-    echo "[AVISO] FFmpeg no encontrado. Instala con: sudo apt install ffmpeg"
+    echo "[INFO] FFmpeg no está en el PATH. Se instalará automáticamente en tools/bin"
+    echo "       a partir del paquete imageio-ffmpeg incluido en requirements.txt"
 else
     echo "[OK] FFmpeg: $(ffmpeg -version 2>&1 | head -1)"
 fi

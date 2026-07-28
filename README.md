@@ -11,7 +11,16 @@ Suite profesional de separación y análisis musical con inteligencia artificial
 |-------------|---------------|--------|
 | Python      | 3.10+         | https://python.org |
 | Node.js     | 18+           | https://nodejs.org |
-| FFmpeg      | 6+            | https://ffmpeg.org |
+
+### FFmpeg — no requiere instalación manual
+
+El binario no se versiona en el repositorio (pesa ~84 MB). Se resuelve automáticamente
+en tiempo de ejecución: si FFmpeg no está en el PATH, se copia a `tools/bin/` desde el
+paquete `imageio-ffmpeg`, que ya viene en `requirements.txt`.
+
+Si prefieres usar tu propia instalación, basta con tenerla en el PATH — tiene prioridad.
+Sin FFmpeg, la app funciona igual salvo la exportación a MP3 (WAV y FLAC no lo necesitan)
+y la separación con modelos UVR.
 
 ### GPU (opcional pero recomendado para Demucs)
 - NVIDIA con CUDA 11.8+ para aceleración GPU

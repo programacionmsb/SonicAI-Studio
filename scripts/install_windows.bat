@@ -26,13 +26,13 @@ if %errorlevel% neq 0 (
 )
 echo [OK] Node.js encontrado
 
-:: Verificar FFmpeg
+:: Verificar FFmpeg (opcional: si no esta en el PATH, se obtiene via imageio-ffmpeg)
 ffmpeg -version >nul 2>&1
 if %errorlevel% neq 0 (
-    echo [AVISO] FFmpeg no encontrado. Descarga desde https://ffmpeg.org y agrega al PATH
-    echo         El procesamiento de audio puede no funcionar correctamente.
+    echo [INFO] FFmpeg no esta en el PATH. Se instalara automaticamente en tools\bin
+    echo        a partir del paquete imageio-ffmpeg incluido en requirements.txt
 ) else (
-    echo [OK] FFmpeg encontrado
+    echo [OK] FFmpeg encontrado en el PATH
 )
 
 echo.

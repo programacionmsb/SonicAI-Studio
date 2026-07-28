@@ -1,27 +1,11 @@
-import os
 import shutil
 from pathlib import Path
 from typing import Callable
 from loguru import logger
 
+from backend.utils.ffmpeg_utils import ensure_ffmpeg_in_path
+
 _UVR_MODEL = "Kim_Vocal_2.onnx"
-
-
-def _ensure_ffmpeg_in_path() -> None:
-    """Copy imageio_ffmpeg binary as ffmpeg.exe into tools/bin and add to PATH."""
-    try:
-        import imageio_ffmpeg
-
-        tools_bin = Path(__file__).resolve().parent.parent.parent / "tools" / "bin"
-        tools_bin.mkdir(parents=True, exist_ok=True)
-        ffmpeg_dest = tools_bin / "ffmpeg.exe"
-        if not ffmpeg_dest.exists():
-            shutil.copy2(imageio_ffmpeg.get_ffmpeg_exe(), ffmpeg_dest)
-        tools_bin_str = str(tools_bin)
-        if tools_bin_str not in os.environ.get("PATH", ""):
-            os.environ["PATH"] = tools_bin_str + os.pathsep + os.environ.get("PATH", "")
-    except ImportError:
-        pass
 
 
 def _run_uvr(
@@ -30,7 +14,7 @@ def _run_uvr(
     model_dir: Path,
     progress_cb: Callable[[int, str], None],
 ) -> list[dict]:
-    _ensure_ffmpeg_in_path()
+    ensure_ffmpeg_in_path()
 
     try:
         from audio_separator.separator import Separator
